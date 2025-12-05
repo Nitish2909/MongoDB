@@ -1,5 +1,4 @@
 # What is databases?
-<br>
 A database is an organized collection of data that can be stored, managed, and retrieved efficiently.
 <br>
 There are some important point about Database:
@@ -207,5 +206,322 @@ BSON (what MongoDB stores internally):
 
 ```
 # Document Embedding :
+Document Embedding (also called Embedded Documents) is a way of storing related data inside a single document in MongoDB instead of using separate collections.
 <br>
-Document Embedding refers to the practice of storing related data within a single document rather than spreading it across multiple collections.
+It is one of the most important concepts in MongoDB.
+ <br>
+ In Simple Terms:
+Document Embedding means storing one document inside another document.
+<br>
+MongoDB allows nested documents, so related data can stay together.
+<br>
+<b>Example of Embedded Document:</b>
+<br>
+
+```bash
+//users collection
+{
+  "name": "Nitish",
+  "course": "BCA"
+}
+//address collection
+{
+  "nitish_id": 101,
+  "address": "Karnal"
+}
+
+//this is not a efficient way
+
+
+
+//this is more optimized way(Document Embedded)
+
+{
+  "name": "Nitish",
+  "course": "BCA",
+  "address": {
+    "street": "Main Road",
+    "city": "Karnal",
+    "state": "Haryana"
+  }
+}
+
+# Some Basic Commands:
+
+```bash
+ 
+//start Mongodb Shell
+mongosh
+
+//show all Databases
+show dbs
+
+
+//create/switch Database
+use database_name;
+
+
+//show all collection
+show Collections
+
+//create Collection
+db.createCollection("myCollection")
+
+example:
+db.createCollection("Students")
+
+//Delete Databases
+db.dropDatabase()
+
+
+//Delete collections
+db.collection_name.drop()
+
+
+```
+
+
+# CRUD Operations Query:
+
+<B>CREATE (Insert Data)</B>
+<br>
+
+```bash
+//create database
+use database_name;
+
+//Create collections
+db.createCollection("myCollection")
+
+//insertOne()   -> for single Document
+syntax:
+ 
+db.Collections_name.insertOne( data)
+
+Example:
+
+db.Cars.insetOne(
+{
+ "maker": "Tata",
+ "model": "Nexon",
+ "fuel_type": "Petrol",
+ "transmission": "Automatic",
+ "engine": {
+ "type": "Turbocharged",
+ "cc": 1199,
+ "torque": "170 Nm"
+ },
+ "features": [
+ "Touchscreen",
+ "Reverse Camera",
+ "Bluetooth Connectivity"
+ ],
+ "sunroof": false,
+ "airbags": 2
+ }
+)
+
+//Another Example:
+
+db.student.insertOne(
+ {
+ "Name":"Nitish",
+ "class":"BCA",
+"age":21,
+ "RollNo":36,
+ "Address":{ "Street":"Main Road", "city":"Karnal","State":"Haryana"
+    },
+}
+)
+
+
+
+//insertMany()   -> for Many Documents
+
+syntax:
+
+db.Cars.insertMany( data )
+
+Example:
+
+db.Cars.insertMany(       
+[
+ {
+ "maker": "Hyundai",
+ "model": "Creta",
+ "fuel_type": "Diesel",
+ "transmission": "Manual",
+ "engine": {
+ "type": "Naturally Aspirated",
+ "cc": 1493,
+ "torque": "250 Nm"
+ },
+ "features": [
+ "Sunroof",
+ "Leather Seats",
+ "Wireless Charging",
+"Ventilated Seats",
+"Bluetooth"
+ ],
+ "sunroof": true,
+ "airbags": 6
+ },
+ {
+ "maker": "Maruti Suzuki",
+ "model": "Baleno",
+ "fuel_type": "Petrol",
+ "transmission": "Automatic",
+ "engine": {
+ "type": "Naturally Aspirated",
+ "cc": 1197,
+ "torque": "113 Nm"
+ },
+ "features": [
+ "Projector Headlamps",
+ "Apple CarPlay",
+ "ABS"
+ ],
+ "sunroof": false,
+ "airbags": 2
+ },
+ {
+ "maker": "Mahindra",
+ "model": "XUV500",
+ "fuel_type": "Diesel",
+ "transmission": "Manual",
+ "engine": {
+ "type": "Turbocharged",
+ "cc": 2179,
+ "torque": "360 Nm"
+ },
+ "features": [
+ "All-Wheel Drive",
+ "Navigation System",
+ "Cruise Control"
+ ],
+ "sunroof": true,
+ "airbags": 6
+ },
+ {
+ "maker": "Honda",
+ "model": "City",
+ "fuel_type": "Petrol",
+ "transmission": "Automatic",
+ "engine": {
+ "type": "Naturally Aspirated",
+ "cc": 1498,
+ "torque": "145 Nm"
+ },
+ "features": [
+ "Keyless Entry",
+ "Auto AC",
+ "Multi-angle Rearview Camera"
+ ],
+ "sunroof": false,
+ "airbags": 4
+ }
+]
+)
+
+
+//Another Example:
+
+db.Students.insertMany(
+        [
+        {
+         "Name":"Nitish",
+         "class":"BCA",
+         "age":21,
+        "RollNo":36,
+        },
+        {
+         "Name":"Rupesh",
+         "class":"BCOM",
+         "age":21,
+        "RollNo":40,
+        }
+        ]    
+)
+```
+<br>
+
+<b>READ(find data)</b>
+
+```bash
+
+//findOne()   -> It show one single document data.
+
+Example:
+
+db.Students.findOne()
+
+//find() -> it shows multiple document data
+
+Example:
+
+db.Students.find()
+
+// Find with Condition
+Example:
+
+db.students.find({ age: 21 })
+
+//Select Only Specific Fields(Projection)
+Example:
+db.students.find({}, { name: 1, age: 1, _id: 0 })    //{} Means find from database.
+                                                     //Here 1 means "True" and 0 Means "False".
+                                                      so it only show name,age fields
+```
+<br>
+
+<b>UPDATE (Modify Data):</b>
+<br>
+//Update One Document:
+
+EXAMPLE:
+db.Students.updateOne(
+  { name: "Nitish" },     //filter to find Specific data
+  { $set: { age: 22 } }
+
+)
+
+
+//update an Array:
+db.Students.updateOne(
+    { model: "Nexon"},
+    {$push: {features: "Heated Seats"}}
+);
+
+
+//Update Multiple Documents:
+
+db.Students.updateMany(
+  { course: "BCA" },   //filter to find from documnet
+  { $set: { status: "Active" } }   //update the status
+)
+
+//Replace Entire Document:
+
+db.students.replaceOne(
+  { name: "Amit" },
+  { name: "Amit Sharma", age: 27, course: "MCA" }
+)
+
+```
+<br>
+
+<b>DELETE (Remove Data)</b>
+
+```bash
+
+//Delete One Document:
+db.Students.deleteOne({ name: "Nitish" })
+
+//Delete Multiple Documents:
+db.students.deleteMany({ age: 21 })
+
+
+
+
+
+
