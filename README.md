@@ -476,6 +476,8 @@ db.students.find({}, { name: 1, age: 1, _id: 0 })    //{} Means find from databa
 
 <b>UPDATE (Modify Data):</b>
 <br>
+
+```bash
 //Update One Document:
 
 EXAMPLE:
@@ -520,6 +522,7 @@ db.Students.deleteOne({ name: "Nitish" })
 //Delete Multiple Documents:
 db.students.deleteMany({ age: 21 })
 
+```
 
 
 
